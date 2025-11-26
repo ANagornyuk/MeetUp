@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using MeetUp.Models;
+using Newtonsoft.Json;
 
 namespace MeetUp.Controllers;
 
@@ -25,21 +26,28 @@ public class UserController : ControllerBase
         // return CreatedAtAction(nameof(GetTodoItem), new { id = todoItem.Id }, todoItem);
     }
     
-    [HttpGet]
-    public string GetUser()
-    {
-        return "Bla";
-    }
-
-    // // GET: api/TodoItems
     // [HttpGet]
-    // public async Task<ActionResult<IEnumerable<TodoItemDTO>>> GetTodoItems()
+    // public string GetUser()
     // {
-    //     return await _context.TodoItems
-    //         .Select(x => ItemToDTO(x))
-    //         .ToListAsync();
+    //     return "Bla";
     // }
-    //
+
+    // GET: api/Users
+    [HttpGet]
+    public async Task<ActionResult<string>> GetUsers()
+    {
+        List<User> users = await _context.Users.ToListAsync();
+        string json = JsonConvert.SerializeObject(users);
+        return json;
+    }
+    
+    // GET: api/products
+    // [HttpGet]
+    // public ActionResult<IEnumerable<User>> GetUsers()
+    // {
+    //     return Ok(_context.Users.ToString());
+    // }
+    
     // // GET: api/TodoItems/5
     // // <snippet_GetByID>
     // [HttpGet("{id}")]
