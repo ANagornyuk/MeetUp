@@ -1,6 +1,7 @@
+using MeetUp.Core.Entities;
 using Microsoft.EntityFrameworkCore;
 
-namespace MeetUp.Models;
+namespace MeetUp.Infrastructure;
 
 public class UserContext : DbContext
 {

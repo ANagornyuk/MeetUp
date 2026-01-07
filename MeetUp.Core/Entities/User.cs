@@ -1,4 +1,4 @@
-namespace MeetUp.Models;
+namespace MeetUp.Core.Entities;
 
 public class User
 {

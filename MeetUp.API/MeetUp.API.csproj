@@ -19,7 +19,14 @@
     </ItemGroup>
 
     <ItemGroup>
+      <Folder Include="Models\" />
       <Folder Include="Services\" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\MeetUp.Business\MeetUp.Business.csproj" />
+      <ProjectReference Include="..\MeetUp.Core\MeetUp.Core.csproj" />
+      <ProjectReference Include="..\MeetUp.Infrastructure\MeetUp.Infrastructure.csproj" />
     </ItemGroup>
 
 </Project>

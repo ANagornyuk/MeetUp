@@ -1,6 +1,6 @@
+using MeetUp.Business;
+using MeetUp.Core.Entities;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using MeetUp.Models;
 using Newtonsoft.Json;
 
 namespace MeetUp.Controllers;
@@ -9,19 +9,20 @@ namespace MeetUp.Controllers;
 [ApiController]
 public class UserController : ControllerBase
 {
-    private readonly UserContext _context;
+    private readonly IUserService _userService;
 
-    public UserController(UserContext context)
+    public UserController(IUserService service)
     {
-        _context = context;
+        _userService = service;
     }
     
     [HttpPost]
     // Create new User.
     public async Task<ActionResult<User>> PostUser(User user)
     {
-        _context.Users.Add(user);
-        await _context.SaveChangesAsync();
+        await _userService.CreateUser(user);
+        
+        // error handle here.
 
         return Ok();
     }
@@ -30,7 +31,7 @@ public class UserController : ControllerBase
     [HttpGet]
     public async Task<ActionResult<string>> GetUsers()
     {
-        List<User> users = await _context.Users.ToListAsync();
+        var users = await _userService.GetUsers();
         string json = JsonConvert.SerializeObject(users);
         return json;
     }
@@ -39,7 +40,7 @@ public class UserController : ControllerBase
     [HttpGet("{id}")]
     public async Task<ActionResult<User>> GetUser(long id)
     {
-        var user = await _context.Users.FindAsync(id);
+        var user = await _userService.GetUser(id);
     
         if (user == null)
         {
@@ -54,14 +55,11 @@ public class UserController : ControllerBase
     public async Task<ActionResult<User>> UpdateUser(long id, User userData)
     {
     
-        var existing_user = await _context.Users.FindAsync(id);
-        if (existing_user == null)
+        var existingUser = await _userService.UpdateUser(id, userData);
+        if (existingUser == null)
         {
             return NotFound();
         }
-    
-        existing_user.Name = userData.Name;
-        await _context.SaveChangesAsync();
         
         return Ok();
     }
@@ -70,15 +68,12 @@ public class UserController : ControllerBase
     [HttpDelete("{id}")]
     public async Task<ActionResult> DeleteUser(long id)
     {
-        var user = await _context.Users.FindAsync(id);
-        if (user == null)
+        var delete_user = await _userService.DeleteUser(id);
+        if (delete_user == "User does not exist")
         {
             return NotFound();
         }
-    
-        _context.Users.Remove(user);
-        await _context.SaveChangesAsync();
-    
+        
         return NoContent();
     }
 }
