@@ -1,9 +1,9 @@
+using MeetUp.Business.Interfaces;
 using MeetUp.Core.Entities;
 using MeetUp.Infrastructure;
-using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
-namespace MeetUp.Business;
+namespace MeetUp.Business.Services;
 
 public class UserService :  IUserService
 {

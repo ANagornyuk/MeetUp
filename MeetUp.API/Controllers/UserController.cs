@@ -1,4 +1,4 @@
-using MeetUp.Business;
+using MeetUp.Business.Interfaces;
 using MeetUp.Core.Entities;
 using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json;

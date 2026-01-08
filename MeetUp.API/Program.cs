@@ -1,4 +1,5 @@
-using MeetUp.Business;
+using MeetUp.Business.Interfaces;
+using MeetUp.Business.Services;
 using MeetUp.Infrastructure;
 using Microsoft.EntityFrameworkCore;
 
@@ -13,10 +14,16 @@ builder.Services.AddOpenApi();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-builder.Services.AddScoped<IUserService, UserService>();
-
 builder.Services.AddDbContext<UserContext>(opt =>
     opt.UseInMemoryDatabase("User"));
+builder.Services.AddDbContext<ClientContext>(opt =>
+    opt.UseInMemoryDatabase("Client"));
+builder.Services.AddDbContext<ProductContext>(opt =>
+    opt.UseInMemoryDatabase("Product"));
+builder.Services.AddDbContext<OrderContext>(opt =>
+    opt.UseInMemoryDatabase("Order"));
+
+builder.Services.AddScoped<IUserService, UserService>();
 
 var app = builder.Build();
 

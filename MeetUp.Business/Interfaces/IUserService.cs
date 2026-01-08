@@ -1,6 +1,6 @@
 using MeetUp.Core.Entities;
 
-namespace MeetUp.Business;
+namespace MeetUp.Business.Interfaces;
 
 public interface IUserService
 {
