@@ -2,7 +2,7 @@ using MeetUp.Business.Interfaces;
 using MeetUp.Business.Services;
 using MeetUp.Infrastructure;
 using Microsoft.EntityFrameworkCore;
-using MeetUp.Middlewares;
+using MeetUp.API.Middlewares;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -39,6 +39,7 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 
 app.UseCustomMiddleware();
+app.UseExceptionHandlerMiddleware();
 
 app.UseAuthorization();
 

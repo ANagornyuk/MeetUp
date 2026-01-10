@@ -1,3 +1,4 @@
+using MeetUp.API;
 using MeetUp.Business.Interfaces;
 using MeetUp.Core.Entities;
 using Microsoft.AspNetCore.Mvc;
@@ -22,7 +23,8 @@ public class ProductController : ControllerBase
     {
         await _productService.CreateProduct(product);
         
-        return Ok();
+        return Ok(ApiResponse<Product>.Ok(product, "Product created successfully"));
+
     }
     
     // Get all Products.
@@ -42,7 +44,7 @@ public class ProductController : ControllerBase
     
         if (product == null)
         {
-            return NotFound();
+            return NotFound(ApiResponse<Product>.Fail($"Product with id:{ id } is not found.", 404));
         }
     
         return product;

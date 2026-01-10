@@ -20,7 +20,6 @@ public class ProductService :  IProductService
     {
         _context.Products.Add(product);
         await _context.SaveChangesAsync();
-
         return product;
     }
     
@@ -31,7 +30,7 @@ public class ProductService :  IProductService
     }
     
     // Get Product with certain id.
-    public async Task<Product> GetProduct(long id)
+    public async Task<Product?> GetProduct(long id)
     {
         return await _context.Products.FindAsync(id);
     }

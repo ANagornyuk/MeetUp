@@ -1,4 +1,4 @@
-namespace MeetUp.Middlewares;
+namespace MeetUp.API.Middlewares;
 
 public class CustomMiddleware
 {

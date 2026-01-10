@@ -6,7 +6,7 @@ public interface IProductService
 {
     public Task<Product> CreateProduct(Product user);
     
-    public Task<Product> GetProduct(long id);
+    public Task<Product?> GetProduct(long id);
 
     public Task<List<Product>> GetProducts();
 
