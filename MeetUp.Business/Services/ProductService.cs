@@ -16,12 +16,12 @@ public class ProductService :  IProductService
     }
     
     // Create new Product.
-    public async Task<Product> CreateProduct(Product user)
+    public async Task<Product> CreateProduct(Product product)
     {
-        _context.Products.Add(user);
+        _context.Products.Add(product);
         await _context.SaveChangesAsync();
 
-        return user;
+        return product;
     }
     
     // Get all Products.

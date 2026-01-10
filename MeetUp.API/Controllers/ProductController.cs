@@ -9,21 +9,19 @@ namespace MeetUp.Controllers;
 [ApiController]
 public class ProductController : ControllerBase
 {
-    private readonly IProductService _userService;
+    private readonly IProductService _productService;
 
     public ProductController(IProductService service)
     {
-        _userService = service;
+        _productService = service;
     }
     
     [HttpPost]
     // Create new Product.
-    public async Task<ActionResult<Product>> PostProduct(Product user)
+    public async Task<ActionResult<Product>> PostProduct(Product product)
     {
-        await _userService.CreateProduct(user);
+        await _productService.CreateProduct(product);
         
-        // error handle here.
-
         return Ok();
     }
     
@@ -31,8 +29,8 @@ public class ProductController : ControllerBase
     [HttpGet]
     public async Task<ActionResult<string>> GetProducts()
     {
-        var users = await _userService.GetProducts();
-        string json = JsonConvert.SerializeObject(users);
+        var products = await _productService.GetProducts();
+        string json = JsonConvert.SerializeObject(products);
         return json;
     }
     
@@ -40,22 +38,22 @@ public class ProductController : ControllerBase
     [HttpGet("{id}")]
     public async Task<ActionResult<Product>> GetProduct(long id)
     {
-        var user = await _userService.GetProduct(id);
+        var product = await _productService.GetProduct(id);
     
-        if (user == null)
+        if (product == null)
         {
             return NotFound();
         }
     
-        return user;
+        return product;
     }
     
     // Update Product with certain id.
     [HttpPut("{id}")]
-    public async Task<ActionResult<Product>> UpdateProduct(long id, Product userData)
+    public async Task<ActionResult<Product>> UpdateProduct(long id, Product productData)
     {
     
-        var existingProduct = await _userService.UpdateProduct(id, userData);
+        var existingProduct = await _productService.UpdateProduct(id, productData);
         if (existingProduct == null)
         {
             return NotFound();
@@ -68,7 +66,7 @@ public class ProductController : ControllerBase
     [HttpDelete("{id}")]
     public async Task<ActionResult> DeleteProduct(long id)
     {
-        var deleteProduct = await _userService.DeleteProduct(id);
+        var deleteProduct = await _productService.DeleteProduct(id);
         if (deleteProduct == "Product does not exist")
         {
             return NotFound();
