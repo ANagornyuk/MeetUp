@@ -38,16 +38,14 @@ public class ProductController : ControllerBase
     
     // Get Product with certain id.
     [HttpGet("{id}")]
-    public async Task<ActionResult<Product>> GetProduct(long id)
+    public async Task<ApiResponse<Product>> GetProduct(long id)
     {
         var product = await _productService.GetProduct(id);
     
-        if (product == null)
-        {
-            return NotFound(ApiResponse<Product>.Fail($"Product with id:{ id } is not found.", 404));
-        }
-    
-        return product;
+        return (product == null) ?
+        ApiResponse<Product>.Fail($"Product with id:{ id } is not found.", 404)
+        :
+        ApiResponse<Product>.Ok(product,$"Product retreated.");
     }
     
     // Update Product with certain id.

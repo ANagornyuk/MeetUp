@@ -25,6 +25,7 @@ builder.Services.AddDbContext<OrderContext>(opt =>
     opt.UseInMemoryDatabase("Order"));
 
 builder.Services.AddScoped<IUserService, UserService>();
+builder.Services.AddScoped<IProductService, ProductService>();
 
 var app = builder.Build();
 
