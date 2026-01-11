@@ -1,8 +1,11 @@
+using System.Text;
 using MeetUp.Business.Interfaces;
 using MeetUp.Business.Services;
 using MeetUp.Infrastructure;
 using Microsoft.EntityFrameworkCore;
 using MeetUp.API.Middlewares;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -15,6 +18,25 @@ builder.Services.AddOpenApi();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
+var key = Encoding.UTF8.GetBytes("mysupersecret_secretsecretsecretkey!123");
+
+builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(options =>
+    {
+        options.TokenValidationParameters = new TokenValidationParameters
+        {
+            ValidateIssuer = true,
+            ValidIssuer = "MyAuthServer",
+            ValidateAudience = true,
+            ValidAudience = "MyAuthClient",
+            ValidateLifetime = true,
+            ValidateIssuerSigningKey = true,
+            IssuerSigningKey = new SymmetricSecurityKey(key)
+        };
+    });
+
+builder.Services.AddAuthorization();
+
 builder.Services.AddDbContext<UserContext>(opt =>
     opt.UseInMemoryDatabase("User"));
 builder.Services.AddDbContext<ClientContext>(opt =>
@@ -24,8 +46,12 @@ builder.Services.AddDbContext<ProductContext>(opt =>
 builder.Services.AddDbContext<OrderContext>(opt =>
     opt.UseInMemoryDatabase("Order"));
 
+builder.Services.AddTransient<TokenService>();
+
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IProductService, ProductService>();
+builder.Services.AddScoped<IClientService, ClientService>();
+builder.Services.AddScoped<IUserService, UserService>();
 
 var app = builder.Build();
 
@@ -42,6 +68,7 @@ app.UseHttpsRedirection();
 app.UseCustomMiddleware();
 app.UseExceptionHandlerMiddleware();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
