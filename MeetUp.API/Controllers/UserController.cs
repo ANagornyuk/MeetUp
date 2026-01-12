@@ -1,5 +1,6 @@
 using MeetUp.Business.Interfaces;
 using MeetUp.Core.Entities;
+using MeetUp.Core.Models;
 using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json;
 
@@ -18,7 +19,7 @@ public class UserController : ControllerBase
     
     [HttpPost]
     // Create new User.
-    public async Task<ActionResult<User>> PostUser(User user)
+    public async Task<ActionResult<User>> PostUser(LoginModel user)
     {
         await _userService.CreateUser(user);
         

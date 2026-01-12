@@ -17,8 +17,12 @@ public class AuthController : ControllerBase
     
     
     [HttpPost("login")]
-    public IActionResult Login()
+    public IActionResult Login(string? username, string? password)
     {
+        // User service - login user.
+        // Generate token.
+        // Update user refresh token.
+        // Return Authorized - unauthorized.
         var tokenString = _tokenService.GenerateToken("username", out DateTime expires);
         
         return Ok(new

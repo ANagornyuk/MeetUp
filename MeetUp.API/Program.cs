@@ -45,6 +45,8 @@ builder.Services.AddDbContext<ProductContext>(opt =>
     opt.UseInMemoryDatabase("Product"));
 builder.Services.AddDbContext<OrderContext>(opt =>
     opt.UseInMemoryDatabase("Order"));
+builder.Services.AddDbContext<UserCredentialsContext>(opt =>
+    opt.UseInMemoryDatabase("UserCredentials"));
 
 builder.Services.AddTransient<TokenService>();
 

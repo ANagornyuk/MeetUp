@@ -1,10 +1,11 @@
 using MeetUp.Core.Entities;
+using MeetUp.Core.Models;
 
 namespace MeetUp.Business.Interfaces;
 
 public interface IUserService
 {
-    public Task<User> CreateUser(User user);
+    public Task<User> CreateUser(LoginModel model);
     
     public Task<User> GetUser(long id);
 
