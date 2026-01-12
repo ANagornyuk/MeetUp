@@ -17,12 +17,16 @@ public class AuthController : ControllerBase
     
     
     [HttpPost("login")]
-    public IActionResult Login()//[FromBody] LoginModel model)
+    public IActionResult Login()
     {
+        var tokenString = _tokenService.GenerateToken("username", out DateTime expires);
         
         return Ok(new
         {
-            token = _tokenService.GenerateToken("username"),
+        
+            token = tokenString,
+            refresh_token = _tokenService.GetRefreshToken(),
+            token_expires = expires,
         });
         
     }
