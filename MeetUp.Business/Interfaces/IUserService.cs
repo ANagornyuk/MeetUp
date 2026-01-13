@@ -8,6 +8,8 @@ public interface IUserService
     public Task<User> CreateUser(LoginModel model);
     
     public Task<User> GetUser(long id);
+    
+    public Task<User> GetUser(string id);
 
     public Task<List<User>> GetUsers();
 

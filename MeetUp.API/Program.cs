@@ -26,12 +26,12 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
         options.TokenValidationParameters = new TokenValidationParameters
         {
             ValidateIssuer = true,
-            ValidIssuer = "MyAuthServer",
+            ValidIssuer = builder.Configuration["JWT:ValidIssuer"],
             ValidateAudience = true,
-            ValidAudience = "MyAuthClient",
+            ValidAudience = builder.Configuration["JWT:ValidAudience"],
             ValidateLifetime = true,
             ValidateIssuerSigningKey = true,
-            IssuerSigningKey = new SymmetricSecurityKey(key)
+            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(builder.Configuration["JWT:IssuerSigningKey"]))
         };
     });
 

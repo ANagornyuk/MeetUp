@@ -12,11 +12,17 @@ public class UserService :  IUserService
     
     private readonly UserContext _userContext;
     private readonly UserCredentialsContext _userCredentialsContext;
+    private readonly IConfiguration _configuration;
 
-    public UserService(UserContext userContext,  UserCredentialsContext userCredentialsContext)
+    public UserService(
+        UserContext userContext,
+        UserCredentialsContext userCredentialsContext,
+        IConfiguration configuration
+        )
     {
         _userContext = userContext;
         _userCredentialsContext = userCredentialsContext;
+        _configuration = configuration;
     }
     
     // Create new User.
@@ -24,13 +30,11 @@ public class UserService :  IUserService
     {
         User user = new User { Name = model.Name };
         _userContext.Users.Add(user);
-
-        var salt = PasswordHelper.CreateSalt();
-
+        
         UserCredentials userCreds = new UserCredentials
         {
             UserId = user.Id,
-            PasswordHash = PasswordHelper.HashPassword(model.Password, salt),
+            PasswordHash = PasswordHelper.HashPassword(model.Password, _configuration["JWT:Salt"]),
         };
         _userCredentialsContext.UserCredentials.Add(userCreds);
         await _userContext.SaveChangesAsync();
@@ -49,6 +53,11 @@ public class UserService :  IUserService
     public async Task<User> GetUser(long id)
     {
         return await _userContext.Users.FindAsync(id);
+    }
+    
+    public async Task<User> GetUser(string name)
+    {
+        return await _userContext.Users.FirstOrDefaultAsync(u => (u.Name == name));
     }
     
     // Update User with certain id.
@@ -80,4 +89,5 @@ public class UserService :  IUserService
     
         return "User deleted";
     }
+    
 }

@@ -8,10 +8,16 @@ namespace MeetUp.Business.Services;
 
 public class TokenService
 {
+    private readonly IConfiguration _configuration;
+    
+    public TokenService(IConfiguration configuration)
+    {
+        _configuration = configuration;
+    }
 
     public string GenerateToken(string username, out DateTime expiresAt)
     {
-        var key = Encoding.UTF8.GetBytes("mysupersecret_secretsecretsecretkey!123");
+        var key = Encoding.UTF8.GetBytes(_configuration["JWT:IssuerSigningKey"]);
 
         var claims = new List<Claim>
         {
@@ -22,8 +28,8 @@ public class TokenService
         expiresAt = DateTime.UtcNow.Add(TimeSpan.FromMinutes(2));
         
         var jwt = new JwtSecurityToken(
-            issuer: "MyAuthServer",
-            audience: "MyAuthClient",
+            issuer: _configuration["JWT:ValidIssuer"],
+            audience: _configuration["JWT:ValidAudience"],
             claims: claims,
             expires: expiresAt, //
             signingCredentials: new SigningCredentials(new SymmetricSecurityKey(key), SecurityAlgorithms.HmacSha256)
