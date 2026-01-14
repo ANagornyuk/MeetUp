@@ -5,7 +5,7 @@ namespace MeetUp.Business.Interfaces;
 
 public interface IUserService
 {
-    public Task<User> CreateUser(LoginModel model);
+    public Task<object> CreateUser(LoginModel model);
     
     public Task<User> GetUser(long id);
     

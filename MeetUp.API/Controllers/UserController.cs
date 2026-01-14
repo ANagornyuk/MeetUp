@@ -1,6 +1,7 @@
 using MeetUp.Business.Interfaces;
 using MeetUp.Core.Entities;
 using MeetUp.Core.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json;
 
@@ -21,11 +22,10 @@ public class UserController : ControllerBase
     // Create new User.
     public async Task<ActionResult<User>> PostUser(LoginModel user)
     {
-        await _userService.CreateUser(user);
         
         // error handle here.
 
-        return Ok();
+        return Ok(await _userService.CreateUser(user));
     }
     
     // Get all Users.
@@ -39,6 +39,7 @@ public class UserController : ControllerBase
     
     // Get User with certain id.
     [HttpGet("{id}")]
+    [Authorize]
     public async Task<ActionResult<User>> GetUser(long id)
     {
         var user = await _userService.GetUser(id);
