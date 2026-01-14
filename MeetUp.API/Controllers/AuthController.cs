@@ -4,6 +4,7 @@ using MeetUp.Business.Interfaces;
 using MeetUp.Business.Services;
 using MeetUp.Infrastructure;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.IdentityModel.Tokens;
 
 namespace MeetUp.API.Controllers;
 
@@ -29,10 +30,10 @@ public class AuthController : ControllerBase
     }
     
     
-    [HttpPost("login")]
+    [HttpGet("login")]
     public IActionResult Login(string? username, string? password)
     {
-        // todo - move to service.
+        // Move to service.
         // User service - login user.
         var user = _userService.GetUser(username);
         if (user.Result == null)
@@ -52,7 +53,7 @@ public class AuthController : ControllerBase
             {
         
                 token = tokenString,
-                refresh_token = _tokenService.GetRefreshToken(),
+                refresh_token = _tokenService.CreateRefreshToken(),
                 token_expires = expires,
             });
         }
@@ -65,4 +66,38 @@ public class AuthController : ControllerBase
         
         
     }
+    
+    [HttpGet("refresh")]
+    public IActionResult RefreshToken(string refreshToken)
+    {
+        
+        try
+        { 
+            var userCreds = _userCredentialsContext.UserCredentials.FirstOrDefault(x => x.RefreshToken == refreshToken);
+            if (userCreds == null) {
+                return BadRequest("Can't find user with such refresh token");
+            }
+
+            var user = _userService.GetUser(userCreds.UserId);
+            if (user == null)
+            {
+                return BadRequest("Can't find user with such refresh token");
+            }
+            
+            // Generate new access token.
+            string tokenString = _tokenService.GenerateToken(user.Result.Name, out DateTime expires);
+            // Set new expires date.
+            userCreds.RefreshTokenExpires = expires;
+            // Generate new refresh token.
+            userCreds.RefreshToken = _tokenService.CreateRefreshToken();
+            _userCredentialsContext.SaveChanges();
+            return Ok(new { token = tokenString, refreshToken = userCreds.RefreshToken, tokenExpires = expires, userId = user.Result.Id});
+        }
+        catch  (SecurityTokenException ex)
+        { 
+            return BadRequest(ex);
+        }
+        
+    }
+    
 }

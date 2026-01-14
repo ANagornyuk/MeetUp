@@ -38,7 +38,7 @@ public class TokenService
         return new JwtSecurityTokenHandler().WriteToken(jwt);
     }
     
-    public string GetRefreshToken()
+    public string CreateRefreshToken()
     {
         var randomNumber = new byte[32];
         using var rng = RandomNumberGenerator.Create();

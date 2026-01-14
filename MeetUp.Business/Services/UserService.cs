@@ -13,16 +13,19 @@ public class UserService :  IUserService
     private readonly UserContext _userContext;
     private readonly UserCredentialsContext _userCredentialsContext;
     private readonly IConfiguration _configuration;
+    private readonly TokenService _tokenService;
 
     public UserService(
         UserContext userContext,
         UserCredentialsContext userCredentialsContext,
-        IConfiguration configuration
+        IConfiguration configuration,
+        TokenService tokenService
         )
     {
         _userContext = userContext;
         _userCredentialsContext = userCredentialsContext;
         _configuration = configuration;
+        _tokenService = tokenService;
     }
     
     // Create new User.
@@ -35,6 +38,7 @@ public class UserService :  IUserService
         {
             UserId = user.Id,
             PasswordHash = PasswordHelper.HashPassword(model.Password, _configuration["JWT:Salt"]),
+            RefreshToken = _tokenService.CreateRefreshToken()
         };
         _userCredentialsContext.UserCredentials.Add(userCreds);
         await _userContext.SaveChangesAsync();
