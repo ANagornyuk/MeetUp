@@ -47,7 +47,7 @@ public class AuthController : ControllerBase
         }
         if (PasswordHelper.VerifyPassword(userCreds.PasswordHash, password, _configuration["JWT:Salt"])) 
         {
-            var tokenString = _tokenService.GenerateToken(username, out DateTime expires);
+            var tokenString = _tokenService.GenerateToken(user.Result, out DateTime expires);
         
             return Ok(new
             {
@@ -85,7 +85,7 @@ public class AuthController : ControllerBase
             }
             
             // Generate new access token.
-            string tokenString = _tokenService.GenerateToken(user.Result.Name, out DateTime expires);
+            string tokenString = _tokenService.GenerateToken(user.Result, out DateTime expires);
             // Set new expires date.
             userCreds.RefreshTokenExpires = expires;
             // Generate new refresh token.

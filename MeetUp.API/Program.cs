@@ -4,7 +4,9 @@ using MeetUp.Business.Services;
 using MeetUp.Infrastructure;
 using Microsoft.EntityFrameworkCore;
 using MeetUp.API.Middlewares;
+using MeetUp.Core.Entities;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.IdentityModel.Tokens;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -47,6 +49,13 @@ builder.Services.AddDbContext<OrderContext>(opt =>
     opt.UseInMemoryDatabase("Order"));
 builder.Services.AddDbContext<UserCredentialsContext>(opt =>
     opt.UseInMemoryDatabase("UserCredentials"));
+
+// var adminRole = new Role("admin");
+// var userRole  = new Role("user");
+// // Add default Identity services
+// builder.Services.AddDefaultIdentity(options => options.SignIn.RequireConfirmedAccount = true)
+//     .AddRoles() // Optional: Add support for roles
+//     .AddEntityFrameworkStores<UserContext>();
 
 builder.Services.AddTransient<TokenService>();
 

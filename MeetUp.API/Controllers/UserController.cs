@@ -39,7 +39,7 @@ public class UserController : ControllerBase
     
     // Get User with certain id.
     [HttpGet("{id}")]
-    [Authorize]
+    [Authorize(Roles = "Admin")]
     public async Task<ActionResult<User>> GetUser(long id)
     {
         var user = await _userService.GetUser(id);

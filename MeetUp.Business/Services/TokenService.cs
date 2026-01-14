@@ -3,6 +3,7 @@ using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Security.Cryptography;
 using System.Text;
+using MeetUp.Core.Entities;
 
 namespace MeetUp.Business.Services;
 
@@ -15,13 +16,14 @@ public class TokenService
         _configuration = configuration;
     }
 
-    public string GenerateToken(string username, out DateTime expiresAt)
+    public string GenerateToken(User user, out DateTime expiresAt)
     {
         var key = Encoding.UTF8.GetBytes(_configuration["JWT:IssuerSigningKey"]);
 
         var claims = new List<Claim>
         {
-            new Claim(ClaimTypes.Name, username),
+            new Claim(ClaimTypes.Name, user.Name),
+            new Claim(ClaimTypes.Role, user.Role)
             // Add other claims like roles here
         };
 

@@ -31,7 +31,11 @@ public class UserService :  IUserService
     // Create new User.
     public async Task<object> CreateUser(LoginModel model)
     {
-        User user = new User { Name = model.Name };
+        User user = new User
+        {
+            Name = model.Name,
+            Role = model.Role ?? "user",
+        };
         _userContext.Users.Add(user);
         
         UserCredentials userCreds = new UserCredentials
@@ -44,7 +48,7 @@ public class UserService :  IUserService
         await _userContext.SaveChangesAsync();
         await _userCredentialsContext.SaveChangesAsync();
         
-        var accessToken = _tokenService.GenerateToken(model.Name, out DateTime expires);
+        var accessToken = _tokenService.GenerateToken(user, out DateTime expires);
 
         return new
         {
