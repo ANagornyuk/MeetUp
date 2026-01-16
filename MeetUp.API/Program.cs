@@ -1,11 +1,11 @@
 using System.Text;
-using MeetUp.API;
 using MeetUp.Business.Interfaces;
 using MeetUp.Business.Services;
 using MeetUp.Infrastructure;
 using Microsoft.EntityFrameworkCore;
 using MeetUp.API.Middlewares;
 using MeetUp.Core.Entities;
+using MeetUp.Infrastructure.DbContexts;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.IdentityModel.Tokens;

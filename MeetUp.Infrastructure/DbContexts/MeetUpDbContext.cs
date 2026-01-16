@@ -1,7 +1,7 @@
 using MeetUp.Core.Entities;
 using Microsoft.EntityFrameworkCore;
 
-namespace MeetUp.API;
+namespace MeetUp.Infrastructure.DbContexts;
 
 public class MeetUpDbContext : DbContext
 {
