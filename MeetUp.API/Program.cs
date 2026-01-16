@@ -1,4 +1,5 @@
 using System.Text;
+using MeetUp.API;
 using MeetUp.Business.Interfaces;
 using MeetUp.Business.Services;
 using MeetUp.Infrastructure;
@@ -20,7 +21,6 @@ builder.Services.AddOpenApi();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-var key = Encoding.UTF8.GetBytes("mysupersecret_secretsecretsecretkey!123");
 
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
@@ -39,6 +39,12 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 
 builder.Services.AddAuthorization();
 
+// Register the DbContext with SQLite
+builder.Services.AddDbContext<MeetUpDbContext>(options =>
+{
+    options.UseSqlite(builder.Configuration.GetConnectionString("SQLiteConnection"));
+});
+
 builder.Services.AddDbContext<UserContext>(opt =>
     opt.UseInMemoryDatabase("User"));
 builder.Services.AddDbContext<ClientContext>(opt =>
@@ -49,13 +55,6 @@ builder.Services.AddDbContext<OrderContext>(opt =>
     opt.UseInMemoryDatabase("Order"));
 builder.Services.AddDbContext<UserCredentialsContext>(opt =>
     opt.UseInMemoryDatabase("UserCredentials"));
-
-// var adminRole = new Role("admin");
-// var userRole  = new Role("user");
-// // Add default Identity services
-// builder.Services.AddDefaultIdentity(options => options.SignIn.RequireConfirmedAccount = true)
-//     .AddRoles() // Optional: Add support for roles
-//     .AddEntityFrameworkStores<UserContext>();
 
 builder.Services.AddTransient<TokenService>();
 
