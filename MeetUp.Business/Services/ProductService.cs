@@ -1,6 +1,7 @@
 using MeetUp.Business.Interfaces;
 using MeetUp.Core.Entities;
 using MeetUp.Infrastructure;
+using MeetUp.Infrastructure.DbContexts;
 using Microsoft.EntityFrameworkCore;
 
 namespace MeetUp.Business.Services;
@@ -8,9 +9,9 @@ namespace MeetUp.Business.Services;
 public class ProductService :  IProductService
 {
     
-    private readonly ProductContext _context;
+    private readonly MeetUpDbContext _context;
 
-    public ProductService(ProductContext context)
+    public ProductService(MeetUpDbContext context)
     {
         _context = context;
     }
@@ -36,7 +37,7 @@ public class ProductService :  IProductService
     }
     
     // Update Product with certain id.
-    public async Task<Product?> UpdateProduct(long id, Product userData)
+    public async Task<Product?> UpdateProduct(long id, Product productData)
     {
     
         var existingProduct = await _context.Products.FindAsync(id);
@@ -45,7 +46,7 @@ public class ProductService :  IProductService
             return null;
         }
     
-        existingProduct.Name = userData.Name;
+        existingProduct.Name = productData.Name;
         await _context.SaveChangesAsync();
         
         return existingProduct;
@@ -53,15 +54,16 @@ public class ProductService :  IProductService
     
     public async Task<string> DeleteProduct(long id)
     {
-        var user = await _context.Products.FindAsync(id);
-        if (user == null)
+        var product = await _context.Products.FindAsync(id);
+        if (product == null)
         {
             return "Product does not exist";
         }
     
-        _context.Products.Remove(user);
+        _context.Products.Remove(product);
         await _context.SaveChangesAsync();
     
         return "Product deleted";
     }
+    
 }
