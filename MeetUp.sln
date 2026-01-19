@@ -8,6 +8,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MeetUp.Core", "MeetUp.Core\
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MeetUp.Business", "MeetUp.Business\MeetUp.Business.csproj", "{F789449F-3399-44B4-AA6B-517239FA88CE}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MeetUp.Presentation", "MeetUp.Presentation\MeetUp.Presentation.csproj", "{9D47EA80-A3B2-4F26-84B0-0C4D4DB2DD31}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -30,5 +32,9 @@ Global
 		{F789449F-3399-44B4-AA6B-517239FA88CE}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{F789449F-3399-44B4-AA6B-517239FA88CE}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{F789449F-3399-44B4-AA6B-517239FA88CE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9D47EA80-A3B2-4F26-84B0-0C4D4DB2DD31}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9D47EA80-A3B2-4F26-84B0-0C4D4DB2DD31}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9D47EA80-A3B2-4F26-84B0-0C4D4DB2DD31}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9D47EA80-A3B2-4F26-84B0-0C4D4DB2DD31}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
