@@ -6,4 +6,8 @@
         <ImplicitUsings>enable</ImplicitUsings>
     </PropertyGroup>
 
+    <ItemGroup>
+      <ProjectReference Include="..\MeetUp.Core\MeetUp.Core.csproj" />
+    </ItemGroup>
+
 </Project>
