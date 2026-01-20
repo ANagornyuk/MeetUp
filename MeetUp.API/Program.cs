@@ -76,9 +76,23 @@ app.UseHttpsRedirection();
 app.UseCustomMiddleware();
 app.UseExceptionHandlerMiddleware();
 
+app.Use(async (context, next) =>
+{
+    if (context.Request.Cookies.TryGetValue("token", out string? token))
+        context.Request.Headers.Authorization = $"Bearer {token}";
+    await next();
+});
+
 app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
+
+app.MapGet("/test", (HttpContext context) =>
+{
+    var bla = 2;
+    
+    return context.User.Identity.IsAuthenticated;
+});
 
 app.Run();

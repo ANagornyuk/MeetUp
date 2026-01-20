@@ -38,7 +38,7 @@ public class UserService :  IUserService
         
         UserCredentials userCreds = new UserCredentials
         {
-            UserId = user.Id,
+            User = user,
             PasswordHash = PasswordHelper.HashPassword(model.Password, _configuration["JWT:Salt"]),
             RefreshToken = _tokenService.CreateRefreshToken()
         };

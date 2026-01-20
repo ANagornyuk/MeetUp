@@ -78,7 +78,20 @@ namespace Infrastructure.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("UserId");
+
                     b.ToTable("UserCredentials");
+                });
+
+            modelBuilder.Entity("MeetUp.Core.Entities.UserCredentials", b =>
+                {
+                    b.HasOne("MeetUp.Core.Entities.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
                 });
 #pragma warning restore 612, 618
         }

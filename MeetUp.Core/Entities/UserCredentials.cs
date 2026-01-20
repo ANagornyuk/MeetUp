@@ -7,5 +7,7 @@ public class UserCredentials
     public string PasswordHash { get; set; } = null!;
     public string? RefreshToken { get; set; }
     public DateTime? RefreshTokenExpires { get; set; }
+    
+    public User User { get; set; }
 
 }

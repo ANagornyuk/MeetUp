@@ -47,6 +47,9 @@ public class AuthController : ControllerBase
         if (PasswordHelper.VerifyPassword(userCreds.PasswordHash, password, _configuration["JWT:Salt"])) 
         {
             var tokenString = _tokenService.GenerateToken(user.Result, out DateTime expires);
+            
+            // Set up cookie with access token.
+            HttpContext.Response.Cookies.Append("token", tokenString);
         
             return Ok(new
             {
