@@ -90,7 +90,6 @@ app.MapControllers();
 
 app.MapGet("/test", (HttpContext context) =>
 {
-    var bla = 2;
     
     return context.User.Identity.IsAuthenticated;
 });

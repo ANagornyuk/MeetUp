@@ -9,70 +9,70 @@
 
 Welcome to your new app.
 
-<div>
-    <button @onclick="GetClaimsPrincipalData">Get ClaimsPrincipal Data</button>
-</div>
+@* <div> *@
+@*     <button @onclick="GetClaimsPrincipalData">Get ClaimsPrincipal Data</button> *@
+@* </div> *@
 
-<div>
-<p>@authMessage</p>
-</div>
-
-@if (claims.Any())
-{
-    <ul>
-        @foreach (var claim in claims)
-        {
-            <li>@claim.Type: @claim.Value</li>
-        }
-    </ul>
-}
-
-<p>@surname</p>
-
-@code {
-    private string? authMessage;
-    private string? surname;
-    private IEnumerable<Claim> claims = Enumerable.Empty<Claim>();
-
-    private async Task GetClaimsPrincipalData()
-    {
-        var authState = await AuthenticationStateProvider
-            .GetAuthenticationStateAsync();
-        var user = authState.User;
-
-        if (user.Identity is not null && user.Identity.IsAuthenticated)
-        {
-            authMessage = $"{user.Identity.Name} is authenticated.";
-            claims = user.Claims;
-            surname = user.FindFirst(c => c.Type == ClaimTypes.Surname)?.Value;
-        }
-        else
-        {
-            authMessage = "The user is NOT authenticated.";
-        }
-    }
-
-}
- 
+@* <div> *@
 @* <p>@authMessage</p> *@
+@* </div> *@
+@* *@
+@* @if (claims.Any()) *@
+@* { *@
+@*     <ul> *@
+@*         @foreach (var claim in claims) *@
+@*         { *@
+@*             <li>@claim.Type: @claim.Value</li> *@
+@*         } *@
+@*     </ul> *@
+@* } *@
+@* *@
+@* <p>@surname</p> *@
 @* *@
 @* @code { *@
-@*     private string authMessage = "The user is NOT authenticated."; *@
+@*     private string? authMessage; *@
+@*     private string? surname; *@
+@*     private IEnumerable<Claim> claims = Enumerable.Empty<Claim>(); *@
 @* *@
-@*     [CascadingParameter] *@
-@*     private Task<AuthenticationState>? authenticationState { get; set; } *@
-@* *@
-@*     protected override async Task OnInitializedAsync() *@
+@*     private async Task GetClaimsPrincipalData() *@
 @*     { *@
-@*         if (authenticationState is not null) *@
-@*         { *@
-@*             var authState = await authenticationState; *@
-@*             var user = authState?.User; *@
+@*         var authState = await AuthenticationStateProvider *@
+@*             .GetAuthenticationStateAsync(); *@
+@*         var user = authState.User; *@
 @* *@
-@*             if (user?.Identity is not null && user.Identity.IsAuthenticated) *@
-@*             { *@
-@*                 authMessage = $"{user.Identity.Name} is authenticated."; *@
-@*             } *@
+@*         if (user.Identity is not null && user.Identity.IsAuthenticated) *@
+@*         { *@
+@*             authMessage = $"{user.Identity.Name} is authenticated."; *@
+@*             claims = user.Claims; *@
+@*             surname = user.FindFirst(c => c.Type == ClaimTypes.Surname)?.Value; *@
+@*         } *@
+@*         else *@
+@*         { *@
+@*             authMessage = "The user is NOT authenticated."; *@
 @*         } *@
 @*     } *@
+@* *@
 @* } *@
+ 
+<p>@authMessage</p>
+
+@code {
+    private string authMessage = "The user is NOT authenticated.";
+
+    [CascadingParameter]
+    private Task<AuthenticationState>? authenticationState { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (authenticationState is not null)
+        {
+            var authState = await authenticationState;
+            var user = authState?.User;
+
+            if (user?.Identity is not null && user.Identity.IsAuthenticated)
+            {
+                authMessage = $"{user.Identity.Name} is authenticated.";
+            }
+        }
+    }
+}

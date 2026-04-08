@@ -4,7 +4,7 @@
 
 <h3>Login</h3>
 
-<form Model="@loginModel" OnValidSubmit="@HandleValidSubmit" @formname="login-form">
+<EditForm Model="@loginModel" OnSubmit="FormSubmit" FormName="login-form">
     <div class="form-group">
         <label for="username">Username:</label>
         <InputText id="username" class="form-control" @bind-Value="loginModel.Name" />
@@ -14,13 +14,13 @@
         <InputText id="password" type="password" class="form-control" @bind-Value="loginModel.Password" />
     </div>
     <button type="submit" class="btn btn-primary">Log in</button>
-</form>
+</EditForm>
 
 @code {
     private LoginModel loginModel = new LoginModel();
     private string message;
 
-    private async Task HandleValidSubmit()
+    private async Task FormSubmit()
     {
         // In a real application, you would inject an authentication service here
         // (e.g., IAuthService or SignInManager) to validate credentials.
